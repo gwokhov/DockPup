@@ -11,6 +11,7 @@ private func localized(_ key: String) -> String {
 final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     private let controller = DockController()
     private var item: NSStatusItem!
+    private var displayedSymbol: String?
     private let status = NSMenuItem()
     private let target = NSMenuItem()
     private let counters = NSMenuItem()
@@ -19,7 +20,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         item = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
-        item.button?.image = NSImage(systemSymbolName: "display", accessibilityDescription: "DockPup")
         let menu = NSMenu()
         menu.delegate = self
         menu.autoenablesItems = false
@@ -36,7 +36,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         }
         item.menu = menu
         controller.onChange = { [weak self] in self?.updateMenu() }
-        controller.refresh(reason: "Launch")
+        controller.refresh(reason: .launch)
     }
 
     func menuWillOpen(_ menu: NSMenu) {
@@ -49,12 +49,19 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     func applicationWillTerminate(_ notification: Notification) { controller.stop() }
 
     private func updateMenu() {
-        let text = localized(controller.status)
+        let text = localized(controller.status.rawValue)
         status.title = text
         target.title = String(format: localized("Target: %@"), localized(controller.targetName))
-        counters.title = String(format: localized("Blocked: %ld · Last event: %@"), controller.blockedMoves, localized(controller.lastReason))
+        counters.title = String(format: localized("Blocked: %ld · Last event: %@"), controller.blockedMoves, localized(controller.lastReason.rawValue))
         enabled.state = controller.enabled ? .on : .off
-        item.button?.toolTip = String(format: localized("DockPup: %@"), text)
+        let description = String(format: localized("DockPup: %@"), text)
+        let symbol = controller.status.symbolName
+        if displayedSymbol != symbol {
+            item.button?.image = NSImage(systemSymbolName: symbol, accessibilityDescription: "DockPup")
+            displayedSymbol = symbol
+        }
+        item.button?.toolTip = description
+        item.button?.setAccessibilityLabel(description)
     }
 
     private func updateLaunchAtLogin() {
@@ -84,7 +91,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     }
 
     @objc private func toggle() { controller.toggle() }
-    @objc private func retry() { controller.refresh(reason: "Manual retry") }
+    @objc private func retry() { controller.refresh(reason: .manual) }
     @objc private func authorize() { controller.requestPermission() }
     @objc private func quit() { NSApp.terminate(nil) }
 }

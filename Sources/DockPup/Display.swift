@@ -3,19 +3,19 @@
 
 import AppKit
 
-struct Display {
+struct Display: Equatable {
     let id: CGDirectDisplayID
     let name: String
     let frame: CGRect
 
     static func connected() -> [Display] {
-        NSScreen.screens.compactMap { screen in
+        NSScreen.screens.compactMap { screen -> Display? in
             guard let number = screen.deviceDescription[NSDeviceDescriptionKey("NSScreenNumber")] as? NSNumber else {
                 return nil
             }
             let id = CGDirectDisplayID(number.uint32Value)
             return Display(id: id, name: screen.localizedName, frame: CGDisplayBounds(id))
-        }
+        }.sorted { $0.id < $1.id }
     }
 
     func exposedBottomEdges(among displays: [Display]) -> [CGRect] {

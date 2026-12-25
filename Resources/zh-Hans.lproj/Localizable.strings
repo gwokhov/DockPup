@@ -26,10 +26,13 @@
 "Offset the displays to expose at least 8 points of the external display’s bottom edge" = "外接屏底边需露出至少 8 个逻辑点";
 "Accessibility access required; use Grant Accessibility Access…" = "需要辅助功能权限";
 "Could not create the event tap; check permissions and retry" = "请检查辅助功能权限并重试";
+"Waiting for the display layout to settle" = "等待显示器排列稳定";
 "Waiting for idle input before moving the Dock" = "等待输入空闲";
+"Input detected; waiting to retry" = "迁入已中断，空闲后重试";
+"Extended idle wait before retrying" = "已延长等待时间，空闲后重试";
 "Idle wait timed out; use Move Dock / Retry" = "等待超时，请重试";
 "Dock confirmed on external display; guarding" = "Dock 已在外接屏";
-"Moving the Dock; move the mouse to interrupt" = "正在迁入 Dock，移动鼠标可中断";
+"Moving the Dock; use the mouse or keyboard to interrupt" = "正在迁入 Dock，移动鼠标或打字可中断";
 "Could not read the Dock position; check visually and retry" = "无法读取 Dock 位置，请目视确认";
 "Dock move failed; check display arrangement and retry" = "迁入失败，请检查显示器排列";
 

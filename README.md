@@ -27,9 +27,16 @@ behavior. Recovery is best effort, especially while displays reconnect or wake.
 - Provides pause, retry, status, and a blocked-move count in the menu bar.
 - Offers an optional **Launch at Login** switch in the menu bar.
 
-Recovery briefly moves the pointer; moving or clicking interrupts that movement, and recovery can retry
-after input becomes idle. DockPup does not change Dock preferences or display
-arrangement settings.
+The menu bar shows a locked display while guarding, a plain display on standby,
+circular arrows during recovery, a pause symbol when paused, or a warning triangle
+when you need to check the menu.
+
+After a wake or reconnect, DockPup waits for the layout to settle before checking
+the Dock. Automatic moves require 0.8 seconds of idle input. Moving, clicking,
+scrolling, or typing interrupts a move. Recovery pauses for 2 seconds after the
+first interruption and 4 after further interruptions. Input during that pause
+does not extend the pause or change the idle requirement. DockPup does not
+change Dock preferences or display arrangement settings.
 
 ## Lightweight by design
 
@@ -85,12 +92,12 @@ license, and applies an ad hoc signature. The resulting app is not notarized.
 
 1. Pause or quit other Dock-locking utilities.
 2. Configure the Dock, separate Spaces, and display arrangement as described above.
-3. Open DockPup's display icon in the menu bar and choose
+3. Open DockPup's menu bar icon and choose
    **Grant Accessibility Access…**.
 4. Enable DockPup in **System Settings → Privacy & Security → Accessibility**.
    macOS may also present a device-control permission prompt.
 5. Choose **Move Dock / Retry**, close the menu, and leave input idle for about
-   one second. Watch for **Dock on external display**.
+   half a second. Watch for **Dock on external display**.
 6. To start DockPup automatically when you log in, enable **Launch at Login**.
    If approval is required, the app opens System Settings to Login Items.
    Keep the app in **Applications** so the login item can find it.
@@ -110,9 +117,11 @@ at a consistent path.
 ### The Dock does not move
 
 Check the requirements and wait for the display arrangement to settle before
-retrying. Recovery has a 20-second idle-wait deadline and a 3-second movement
-limit. A failed or unreadable position check requires visual confirmation;
-compiling successfully does not prove placement works on a particular setup.
+retrying. DockPup waits up to 20 seconds for idle input, with one additional
+20-second window on timeout. Automatic moves stop after 1.2 seconds and can
+retry once on timeout. Manual moves last at most 3 seconds. Bottom edges
+remain unguarded if recovery times out, fails, or cannot confirm placement.
+Check the Dock visually and choose **Move Dock / Retry** if needed.
 
 ### Pointer or bottom-edge controls feel different
 

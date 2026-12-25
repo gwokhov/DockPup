@@ -26,10 +26,13 @@
 "Offset the displays to expose at least 8 points of the external display’s bottom edge" = "Expose at least 8 pt of the external display’s bottom edge";
 "Accessibility access required; use Grant Accessibility Access…" = "Accessibility access required";
 "Could not create the event tap; check permissions and retry" = "Check Accessibility access and retry";
+"Waiting for the display layout to settle" = "Waiting for displays to settle";
 "Waiting for idle input before moving the Dock" = "Waiting for idle input";
+"Input detected; waiting to retry" = "Interrupted, retrying when idle";
+"Extended idle wait before retrying" = "Waiting longer for idle input";
 "Idle wait timed out; use Move Dock / Retry" = "Idle wait timed out; retry";
 "Dock confirmed on external display; guarding" = "Dock on external display";
-"Moving the Dock; move the mouse to interrupt" = "Moving Dock; move mouse to cancel";
+"Moving the Dock; use the mouse or keyboard to interrupt" = "Moving Dock, move mouse or type to interrupt";
 "Could not read the Dock position; check visually and retry" = "Dock position unavailable; check visually";
 "Dock move failed; check display arrangement and retry" = "Could not move Dock; check layout";
 
